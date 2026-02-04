@@ -3,12 +3,19 @@
 from fastapi import FastAPI
 
 from ai_knowledge_operator import __version__
+from ai_knowledge_operator.config import get_settings
 from ai_knowledge_operator.routes import health
+
+# ---------------------------------------------------------------------------
+# Settings are validated once at startup — fail fast on bad config
+# ---------------------------------------------------------------------------
+settings = get_settings()
 
 app = FastAPI(
     title="AI Knowledge Operator",
     description="Modular AI system: LLM · RAG · Agents · MCP",
     version=__version__,
+    debug=settings.app_debug,
 )
 
 # ---------------------------------------------------------------------------
