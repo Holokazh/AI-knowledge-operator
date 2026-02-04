@@ -1,0 +1,58 @@
+[tool.poetry]
+name = "ai-knowledge-operator"
+version = "0.1.0"
+description = "A modular AI system combining LLM, RAG, AI Agents, and MCP orchestration"
+authors = ["Virgile <virgile@dev.local>"]
+readme = "README.md"
+packages = [{include = "ai_knowledge_operator", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115"
+uvicorn = {version = "^0.34", extras = ["standard"]}
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+httpx = "^0.28"
+ruff = "^0.8"
+black = "^24.0"
+mypy = "^1.10"
+
+# ---------------------------------------------------------------------------
+# Tool configurations — single source of truth in pyproject.toml
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+exclude = ["tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+# ---------------------------------------------------------------------------
+# Build system
+# ---------------------------------------------------------------------------
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
