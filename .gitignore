@@ -19,6 +19,7 @@ poetry.lock
 .idea/
 *.swp
 *.swo
+.claude
 
 # Build & distribution
 dist/
