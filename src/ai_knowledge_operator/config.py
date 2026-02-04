@@ -8,6 +8,7 @@ invalid value will crash the process before the first request is served.
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +26,11 @@ class Settings(BaseSettings):
     app_host: str = "0.0.0.0"
     app_port: int = 8000
     app_debug: bool = True
+
+    # --- LLM -------------------------------------------------------------
+    # SecretStr: pydantic will never expose this value in repr / logs / JSON.
+    openai_api_key: SecretStr = SecretStr("")
+    llm_model: str = "gpt-4o-mini"  # default: cost-effective, capable model
 
     # --- derived helpers -----------------------------------------------------
     @property
