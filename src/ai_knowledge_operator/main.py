@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from ai_knowledge_operator import __version__
 from ai_knowledge_operator.config import get_settings
-from ai_knowledge_operator.routes import health
+from ai_knowledge_operator.routes import chat, health
 
 # ---------------------------------------------------------------------------
 # Settings are validated once at startup — fail fast on bad config
@@ -22,3 +22,4 @@ app = FastAPI(
 # Router registration
 # ---------------------------------------------------------------------------
 app.include_router(health.router)
+app.include_router(chat.router)
