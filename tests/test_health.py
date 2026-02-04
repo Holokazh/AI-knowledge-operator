@@ -1,6 +1,5 @@
 """Tests for the /health endpoint."""
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -30,9 +29,10 @@ def test_health_returns_200(client: TestClient) -> None:
 
 
 def test_health_payload_structure(client: TestClient) -> None:
-    """The response body must contain 'status' and 'version' keys."""
+    """The response body must contain status, version, and environment."""
     response = client.get("/health")
     body = response.json()
 
     assert body["status"] == "ok"
     assert body["version"] == __version__
+    assert body["environment"] in ("dev", "prod")
